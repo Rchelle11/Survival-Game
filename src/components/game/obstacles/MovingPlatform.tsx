@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { MovingPlatformElement } from '../../../types/game';
 import { PlatformRegistry } from '../../../systems/CollisionManager';
 import { PlatformVisual } from '../Platform';
-import { pingPong } from './shared';
+import { dockingPingPong } from './shared';
 
 /** Kinematic platform that travels between two points and carries the player. */
 export function MovingPlatform({ el }: { el: MovingPlatformElement }) {
@@ -23,7 +23,7 @@ export function MovingPlatform({ el }: { el: MovingPlatformElement }) {
   useBeforePhysicsStep((world) => {
     const b = body.current;
     if (!b) return;
-    const s = pingPong(el.period, el.phase);
+    const s = dockingPingPong(el.period, el.phase);
     next.current.set(el.pos[0] + el.travel[0] * s, el.pos[1] + el.travel[1] * s, el.pos[2] + el.travel[2] * s);
     vel.current.copy(next.current).sub(prev.current).divideScalar(world.timestep);
     prev.current.copy(next.current);

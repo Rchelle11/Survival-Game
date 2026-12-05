@@ -125,6 +125,7 @@ export const OCEAN_LEVELS: LevelDefinition[] = [
       { kind: 'collapsing', length: 12, width: 3, delay: 0.7 },
       { kind: 'checkpoint' },
       { kind: 'moving', count: 2, axis: 'z', range: 5, period: 6 },
+      { kind: 'path', length: 4, width: 4 },
       { kind: 'gap', gap: 2.4, length: 4, width: 4 },
       { kind: 'stepping', count: 4, size: 2.6, gap: 2.4, zigzag: 1.6 },
       { kind: 'collapsing', length: 10, width: 2.6, delay: 0.6 },
