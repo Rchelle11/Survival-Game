@@ -35,6 +35,17 @@ Other scripts:
 | `npm run preview`   | Serve the production build locally              |
 | `npm run typecheck` | Run the TypeScript compiler only                |
 
+### Install it like an app (iPhone / Android)
+
+The game is a Progressive Web App. Once it is hosted at an HTTPS address:
+
+- **iPhone (Safari):** tap **Share → Add to Home Screen**. It gets its own icon and opens full screen.
+- **Android (Chrome):** tap the menu → **Install app** (or **Add to Home screen**).
+
+After the first visit the game also works offline (`public/sw.js` caches its files). The icon,
+name and colours are in `public/manifest.webmanifest` and `public/icons/`. The service worker only
+runs in production builds (`npm run build` / `npm run preview`), not in `npm run dev`.
+
 ---
 
 ## How to play
